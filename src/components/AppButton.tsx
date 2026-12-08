@@ -26,7 +26,8 @@ export function AppButton({
   accessibilityHint,
 }: Props) {
   const inactivo = deshabilitado || cargando;
-  const colorTexto = variante === "secundario" ? theme.colors.primaryDark : "#FFFFFF";
+  const colorTexto =
+    variante === "primario" ? "#FFFFFF" : variante === "peligro" ? theme.colors.danger : theme.colors.primaryDark;
 
   return (
     <Pressable
@@ -69,7 +70,11 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: theme.colors.primary,
   },
-  peligro: { backgroundColor: theme.colors.danger },
+  peligro: {
+    backgroundColor: theme.colors.surface,
+    borderWidth: 1.5,
+    borderColor: theme.colors.danger,
+  },
   presionado: { opacity: 0.8, transform: [{ scale: 0.98 }] },
   inactivo: { opacity: 0.5 },
   texto: { fontSize: theme.font.md, fontWeight: "700" },
