@@ -5,6 +5,8 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { EspecialidadesScreen } from "../screens/EspecialidadesScreen";
 import { HomeScreen } from "../screens/HomeScreen";
 import { MisHorasScreen } from "../screens/MisHorasScreen";
+import { ReservaConfirmadaScreen } from "../screens/ReservaConfirmadaScreen";
+import { ReservaScreen } from "../screens/ReservaScreen";
 import { theme } from "../theme/theme";
 import { RootStackParamList, TabParamList } from "./types";
 
@@ -69,6 +71,12 @@ export function AppNavigator() {
     <NavigationContainer theme={temaNavegacion}>
       <Stack.Navigator screenOptions={{ ...encabezado, headerBackButtonDisplayMode: "minimal" }}>
         <Stack.Screen name="Tabs" component={Tabs} options={{ headerShown: false }} />
+        <Stack.Screen name="Reserva" component={ReservaScreen} options={{ title: "Reservar hora" }} />
+        <Stack.Screen
+          name="ReservaConfirmada"
+          component={ReservaConfirmadaScreen}
+          options={{ title: "Reserva confirmada", headerLeft: () => null, gestureEnabled: false }}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
