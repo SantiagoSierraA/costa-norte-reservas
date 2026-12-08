@@ -1,0 +1,25 @@
+// Tokens visuales: todas las pantallas toman colores, espacios y tamanos de aqui
+export const theme = {
+  colors: {
+    primary: "#0F766E",
+    primaryDark: "#115E59",
+    primarySoft: "#CCFBF1",
+    background: "#F4F7F8",
+    surface: "#FFFFFF",
+    text: "#0F172A",
+    muted: "#475569",
+    border: "#CBD5E1",
+    disabled: "#E2E8F0",
+    danger: "#B91C1C",
+    dangerSoft: "#FEE2E2",
+    success: "#15803D",
+    successSoft: "#DCFCE7",
+    warning: "#92400E",
+    warningSoft: "#FEF3C7",
+  },
+  spacing: { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 },
+  radius: { sm: 8, md: 12, lg: 20, full: 999 },
+  font: { sm: 14, md: 16, lg: 18, xl: 22, xxl: 28 },
+  touch: 48,
+  maxWidth: 640,
+};
