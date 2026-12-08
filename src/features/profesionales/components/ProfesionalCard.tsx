@@ -9,7 +9,7 @@ import { Profesional } from "../../../types";
 interface Props {
   profesional: Profesional;
   especialidad: string;
-  onReservar?: () => void;
+  onReservar: () => void;
 }
 
 export function ProfesionalCard({ profesional, especialidad, onReservar }: Props) {
@@ -30,14 +30,12 @@ export function ProfesionalCard({ profesional, especialidad, onReservar }: Props
           <Text style={styles.etiqueta}>Valor consulta</Text>
           <Text style={styles.precio}>{formatearPrecio(profesional.valorConsulta)}</Text>
         </View>
-        {onReservar && (
-          <AppButton
-            titulo="Reservar hora"
-            icono="calendar-outline"
-            onPress={onReservar}
-            accessibilityLabel={`Reservar hora con ${profesional.nombre}`}
-          />
-        )}
+        <AppButton
+          titulo="Reservar hora"
+          icono="calendar-outline"
+          onPress={onReservar}
+          accessibilityLabel={`Reservar hora con ${profesional.nombre}`}
+        />
       </View>
     </Tarjeta>
   );

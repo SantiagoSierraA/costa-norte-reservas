@@ -1,5 +1,4 @@
 import { Ionicons } from "@expo/vector-icons";
-import { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { FlatList, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { Chip } from "../components/Chip";
@@ -7,13 +6,11 @@ import { EstadoVista } from "../components/EstadoVista";
 import { obtenerEspecialidades } from "../features/especialidades/services";
 import { ProfesionalCard } from "../features/profesionales/components/ProfesionalCard";
 import { normalizar, obtenerProfesionales } from "../features/profesionales/services";
-import { TabParamList } from "../navigation/types";
+import { TabProps } from "../navigation/types";
 import { theme } from "../theme/theme";
 import { Especialidad, Profesional } from "../types";
 
-type Props = BottomTabScreenProps<TabParamList, "Especialidades">;
-
-export function EspecialidadesScreen({ route }: Props) {
+export function EspecialidadesScreen({ route, navigation }: TabProps<"Especialidades">) {
   const [especialidades, setEspecialidades] = useState<Especialidad[]>([]);
   const [profesionales, setProfesionales] = useState<Profesional[]>([]);
   const [cargando, setCargando] = useState(true);
@@ -115,7 +112,11 @@ export function EspecialidadesScreen({ route }: Props) {
       }
       renderItem={({ item }) => (
         <View style={styles.celda}>
-          <ProfesionalCard profesional={item} especialidad={nombreEspecialidad(item.especialidadId)} />
+          <ProfesionalCard
+            profesional={item}
+            especialidad={nombreEspecialidad(item.especialidadId)}
+            onReservar={() => navigation.navigate("Reserva", { profesionalId: item.id })}
+          />
         </View>
       )}
       ListEmptyComponent={
