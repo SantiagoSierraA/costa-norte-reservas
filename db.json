@@ -1,0 +1,162 @@
+{
+  "especialidades": [
+    { "id": 1, "nombre": "Medicina General", "descripcion": "Atención primaria, controles preventivos y derivaciones.", "icono": "medkit-outline" },
+    { "id": 2, "nombre": "Pediatría", "descripcion": "Salud de bebés, niños y adolescentes.", "icono": "happy-outline" },
+    { "id": 3, "nombre": "Dermatología", "descripcion": "Enfermedades de la piel, el cabello y las uñas.", "icono": "sunny-outline" },
+    { "id": 4, "nombre": "Traumatología", "descripcion": "Lesiones de huesos, músculos y articulaciones.", "icono": "body-outline" },
+    { "id": 5, "nombre": "Cardiología", "descripcion": "Diagnóstico y control del corazón y la presion arterial.", "icono": "heart-outline" },
+    { "id": 6, "nombre": "Oftalmología", "descripcion": "Control de la visión y enfermedades de los ojos.", "icono": "eye-outline" }
+  ],
+  "profesionales": [
+    {
+      "id": 1,
+      "nombre": "Dra. Camila Rojas Fuentes",
+      "especialidadId": 1,
+      "descripcion": "Médica cirujana con 10 años de experiencia en atención primaria y medicina preventiva.",
+      "valorConsulta": 25000,
+      "imagen": "https://randomuser.me/api/portraits/women/44.jpg",
+      "dias": [1, 2, 3, 4, 5],
+      "horarios": ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "15:00", "15:30", "16:00"]
+    },
+    {
+      "id": 2,
+      "nombre": "Dr. Matías Contreras Vega",
+      "especialidadId": 1,
+      "descripcion": "Médico general enfocado en enfermedades crónicas como diabetes e hipertensión.",
+      "valorConsulta": 22000,
+      "imagen": "https://randomuser.me/api/portraits/men/32.jpg",
+      "dias": [1, 3, 5, 6],
+      "horarios": ["08:30", "09:00", "09:30", "10:00", "12:00", "12:30"]
+    },
+    {
+      "id": 3,
+      "nombre": "Dra. Valentina Soto Muñoz",
+      "especialidadId": 2,
+      "descripcion": "Pediatra con experiencia en control del niño sano, vacunas y enfermedades respiratorias.",
+      "valorConsulta": 32000,
+      "imagen": "https://randomuser.me/api/portraits/women/68.jpg",
+      "dias": [1, 2, 4, 5],
+      "horarios": ["09:00", "09:30", "10:00", "10:30", "11:00", "16:00", "16:30"]
+    },
+    {
+      "id": 4,
+      "nombre": "Dr. Felipe Araya Díaz",
+      "especialidadId": 2,
+      "descripcion": "Pediatra y neonatólogo. Atiende desde recién nacidos hasta adolescentes.",
+      "valorConsulta": 35000,
+      "imagen": "https://randomuser.me/api/portraits/men/46.jpg",
+      "dias": [2, 3, 6],
+      "horarios": ["10:00", "10:30", "11:00", "11:30", "12:00"]
+    },
+    {
+      "id": 5,
+      "nombre": "Dra. Javiera Morales Pinto",
+      "especialidadId": 3,
+      "descripcion": "Dermatóloga especialista en acné, dermatitis y control de lunares.",
+      "valorConsulta": 40000,
+      "imagen": "https://randomuser.me/api/portraits/women/65.jpg",
+      "dias": [1, 3, 5],
+      "horarios": ["09:00", "09:40", "10:20", "11:00", "15:00", "15:40"]
+    },
+    {
+      "id": 6,
+      "nombre": "Dr. Ignacio Herrera Castro",
+      "especialidadId": 3,
+      "descripcion": "Dermatólogo con formación en dermatología pediátrica y enfermedades del cabello.",
+      "valorConsulta": 38000,
+      "imagen": "https://randomuser.me/api/portraits/men/52.jpg",
+      "dias": [2, 4],
+      "horarios": ["14:00", "14:40", "15:20", "16:00", "16:40"]
+    },
+    {
+      "id": 7,
+      "nombre": "Dr. Sebastián Torres Leiva",
+      "especialidadId": 4,
+      "descripcion": "Traumatólogo deportivo. Lesiones de rodilla, hombro y tobillo.",
+      "valorConsulta": 45000,
+      "imagen": "https://randomuser.me/api/portraits/men/75.jpg",
+      "dias": [1, 2, 3, 4],
+      "horarios": ["08:00", "08:30", "09:00", "09:30", "17:00", "17:30"]
+    },
+    {
+      "id": 8,
+      "nombre": "Dra. Fernanda Lagos Reyes",
+      "especialidadId": 4,
+      "descripcion": "Traumatóloga especialista en columna y rehabilitación de fracturas.",
+      "valorConsulta": 42000,
+      "imagen": "https://randomuser.me/api/portraits/women/12.jpg",
+      "dias": [3, 5, 6],
+      "horarios": ["10:00", "10:30", "11:00", "11:30"]
+    },
+    {
+      "id": 9,
+      "nombre": "Dr. Andrés Gutiérrez Silva",
+      "especialidadId": 5,
+      "descripcion": "Cardiólogo con experiencia en hipertensión, arritmias y evaluación preoperatoria.",
+      "valorConsulta": 48000,
+      "imagen": "https://randomuser.me/api/portraits/men/22.jpg",
+      "dias": [1, 2, 4, 5],
+      "horarios": ["09:00", "09:30", "10:00", "10:30", "11:00"]
+    },
+    {
+      "id": 10,
+      "nombre": "Dra. Daniela Navarro Ortiz",
+      "especialidadId": 5,
+      "descripcion": "Cardióloga enfocada en prevención cardiovascular y salud del corazón en la mujer.",
+      "valorConsulta": 46000,
+      "imagen": "https://randomuser.me/api/portraits/women/33.jpg",
+      "dias": [2, 3, 5],
+      "horarios": ["15:00", "15:30", "16:00", "16:30", "17:00"]
+    },
+    {
+      "id": 11,
+      "nombre": "Dr. Tomás Bravo Espinoza",
+      "especialidadId": 5,
+      "descripcion": "Cardiólogo intervencional. Control posterior a procedimientos cardíacos.",
+      "valorConsulta": 50000,
+      "imagen": "https://randomuser.me/api/portraits/men/64.jpg",
+      "dias": [6],
+      "horarios": ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00"]
+    },
+    {
+      "id": 12,
+      "nombre": "Dra. Antonia Vergara Ramírez",
+      "especialidadId": 6,
+      "descripcion": "Oftalmóloga especialista en medición de la vista, glaucoma y cataratas.",
+      "valorConsulta": 36000,
+      "imagen": "https://randomuser.me/api/portraits/women/79.jpg",
+      "dias": [1, 2, 3, 4, 5],
+      "horarios": ["09:00", "09:20", "09:40", "10:00", "10:20", "10:40"]
+    },
+    {
+      "id": 13,
+      "nombre": "Dr. Nicolás Fuentes Carrasco",
+      "especialidadId": 6,
+      "descripcion": "Oftalmólogo pediátrico. Estrabismo y control visual en niños.",
+      "valorConsulta": 34000,
+      "imagen": "https://randomuser.me/api/portraits/men/11.jpg",
+      "dias": [2, 4, 6],
+      "horarios": ["11:00", "11:30", "12:00", "12:30", "13:00"]
+    }
+  ],
+  "reservas": [
+    {
+      "id": 1,
+      "profesionalId": 3,
+      "fecha": "2026-12-28",
+      "hora": "10:00",
+      "paciente": "Martín Fuentes Rojas",
+      "rut": "15.432.876-9",
+      "motivo": "Control del niño sano de mi hermano menor."
+    },
+    {
+      "id": 2,
+      "profesionalId": 9,
+      "fecha": "2027-01-04",
+      "hora": "09:30",
+      "paciente": "Martín Fuentes Rojas",
+      "rut": "15.432.876-9",
+      "motivo": "Evaluación cardiológica preventiva."
+    }
+  ]
+}
