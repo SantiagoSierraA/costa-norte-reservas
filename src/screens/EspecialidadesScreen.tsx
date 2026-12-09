@@ -107,6 +107,7 @@ export function EspecialidadesScreen({ route, navigation }: TabProps<"Especialid
           </ScrollView>
           <Text style={styles.contador} accessibilityLiveRegion="polite">
             {resultados.length} {resultados.length === 1 ? "profesional encontrado" : "profesionales encontrados"}
+            {especialidadId !== null && ` en ${nombreEspecialidad(especialidadId)}`}
           </Text>
         </View>
       }
