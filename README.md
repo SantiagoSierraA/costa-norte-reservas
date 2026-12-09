@@ -32,7 +32,7 @@ Los datos se simulan con un archivo `db.json` servido por JSON Server.
 | TypeScript | 6.0.3 | Tipos de las entidades y de las props |
 | React Navigation | 7 | Navegación con `bottom-tabs` y `native-stack` |
 | react-native-safe-area-context | 5.11.1 | Respeto del notch y de las barras del sistema |
-| @expo/vector-icons | 15.1.1 | Íconos (Ionicons) |
+| @expo/vector-icons y expo-font | 15.1.1 / 58.0.12 | Íconos (Ionicons) |
 | expo-constants | 58.0.16 | Obtener la IP del computador para conectarse a la API desde el teléfono |
 | react-native-web y react-dom | 0.21.4 / 19.3.0 | Probar la aplicación en el navegador |
 | JSON Server | 0.17.4 | API REST simulada sobre `db.json` (persistencia) |
