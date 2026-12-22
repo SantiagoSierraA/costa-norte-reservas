@@ -1,58 +1,87 @@
-# Costa Norte: reserva de horas médicas
+# Costa Norte — Reserva de horas médicas
 
-Cátedra III de Introducción al Desarrollo Web / Móvil · Universidad Católica del Norte.
+**Costa Norte** es una aplicación móvil para que los pacientes de un centro médico conozcan a sus
+profesionales y reserven una hora desde el teléfono, sin llamar ni ir en persona. Está construida con
+**React Native y Expo**, y también se puede usar en el navegador gracias a `react-native-web`.
 
-## Autor
+Los datos se sirven desde una API REST simulada con **JSON Server** sobre `db.json` (6 especialidades
+y 13 profesionales), así que el proyecto se ejecuta completo en local sin un backend propio.
 
-**Santiago Sierra**
+<table>
+  <tr>
+    <td align="center"><img src="docs/capturas/inicio.png" alt="Inicio" width="230"><br><b>Inicio</b></td>
+    <td align="center"><img src="docs/capturas/profesionales.png" alt="Profesionales" width="230"><br><b>Profesionales</b></td>
+    <td align="center"><img src="docs/capturas/filtro-especialidad.png" alt="Filtro por especialidad" width="230"><br><b>Filtro por especialidad</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/capturas/reserva.png" alt="Reserva de hora" width="230"><br><b>Reserva de hora</b></td>
+    <td align="center"><img src="docs/capturas/reserva-confirmada.png" alt="Reserva confirmada" width="230"><br><b>Confirmación</b></td>
+    <td align="center"><img src="docs/capturas/mis-horas.png" alt="Mis horas" width="230"><br><b>Mis horas</b></td>
+  </tr>
+</table>
 
-## Descripción
+> Los pacientes y RUT que aparecen en los datos y las capturas son ficticios.
 
-Los pacientes de un centro médico debían llamar por teléfono o ir en persona para conocer a los profesionales y
-reservar una hora. **Costa Norte** es la primera versión de una aplicación móvil que les permite hacerlo desde el
-teléfono. Sus características principales son:
+## Funcionalidades
 
-- Pantalla de inicio con la identidad del centro, mensaje de bienvenida, accesos directos y la próxima hora agendada.
-- Listado de profesionales con fotografía, especialidad, descripción y valor de la consulta.
-- Filtro por especialidad y búsqueda por nombre, combinables.
-- Reserva de horas eligiendo fecha y horario disponible, con validación de los datos del paciente y del RUT.
-- Sección "Mis horas" para revisar las horas agendadas y cancelarlas con confirmación.
-- Los horarios reservados dejan de estar disponibles hasta que la reserva se cancele.
+- **Inicio** con la identidad del centro, mensaje de bienvenida, la próxima hora agendada y accesos
+  directos a especialidades y a "Mis horas".
+- **Profesionales** con fotografía, especialidad, descripción y valor de la consulta. Búsqueda por nombre
+  (ignora tildes y mayúsculas) y filtro por especialidad, combinables, con contador de resultados.
+- **Reserva de horas**: fecha entre los días que atiende el profesional en las próximas dos semanas y
+  horario disponible (los ocupados o ya pasados aparecen deshabilitados). Formulario con nombre, RUT
+  (validación del dígito verificador y formato automático) y motivo de consulta.
+- **Confirmación** con el resumen de la reserva. Antes de guardar se revisa otra vez que el horario siga libre.
+- **Mis horas**: horas próximas y anteriores, con cancelación confirmada. Al cancelar, el horario vuelve
+  a quedar disponible.
+- **Estados de interfaz** de carga, error de conexión con "Reintentar" y listas vacías, con un mismo componente.
+- **Accesibilidad**: roles, etiquetas y estados accesibles en botones, chips y campos; objetivos táctiles de
+  44 a 48 px y colores con contraste AA.
 
-Como pide el enunciado, la evaluación es solo de frontend: no hay backend propio, base de datos ni autenticación.
-Los datos se simulan con un archivo `db.json` servido por JSON Server.
+## Tecnologías y versiones
 
-## Tecnologías
-
-| Tecnología | Versión | Uso |
+| Pieza | Versión | Propósito |
 |---|---|---|
-| React Native | 0.88.1 | Componentes nativos (`View`, `Text`, `Image`, `FlatList`, `TextInput`, `Pressable`) |
-| Expo | SDK 58 | Entorno de desarrollo y ejecución con Expo Go |
-| React | 19.3.0 | Componentes, estados y hooks |
-| TypeScript | 6.0.3 | Tipos de las entidades y de las props |
-| React Navigation | 7 | Navegación con `bottom-tabs` y `native-stack` |
-| react-native-safe-area-context | 5.11.1 | Respeto del notch y de las barras del sistema |
-| @expo/vector-icons y expo-font | 15.1.1 / 58.0.12 | Íconos (Ionicons) |
-| expo-constants | 58.0.16 | Obtener la IP del computador para conectarse a la API desde el teléfono |
-| react-native-web y react-dom | 0.21.4 / 19.3.0 | Probar la aplicación en el navegador |
-| JSON Server | 0.17.4 | API REST simulada sobre `db.json` (persistencia) |
+| React Native | 0.88.1 | Componentes nativos (`View`, `Text`, `Image`, `FlatList`, `TextInput`, `Pressable`). |
+| Expo | SDK 58 | Entorno de desarrollo y ejecución con Expo Go. |
+| React | 19.3.0 | Componentes, estados y hooks. |
+| TypeScript | 6.0.3 | Tipos de las entidades y de las props. |
+| React Navigation | 7 | Navegación con `bottom-tabs` y `native-stack`. |
+| react-native-safe-area-context | 5.11.1 | Respeto del notch y de las barras del sistema. |
+| @expo/vector-icons + expo-font | 15.x / 58.0.12 | Íconos (Ionicons). |
+| expo-constants | 58.0.16 | Obtener la IP del computador para conectar el teléfono con la API. |
+| react-native-web + react-dom | 0.21.4 / 19.3.0 | Ejecutar la app en el navegador. |
+| JSON Server | 0.17.4 | API REST simulada sobre `db.json`, con persistencia en el archivo. |
+
+## Requisitos previos
+
+- **Node.js 20 o superior** y npm.
+- **Git**.
+- Para el teléfono: la app **Expo Go** (Android o iOS), en la misma red Wi-Fi que el computador.
 
 ## Instalación
 
-Requisitos: **Node.js 20 o superior**, npm y, para el teléfono, la app **Expo Go** (Android o iOS).
-
 ```bash
-git clone https://github.com/SantiagoSierraA/Catedra3_IDWM.git
-cd Catedra3_IDWM
+git clone https://github.com/SantiagoSierraA/costa-norte-reservas.git
+cd costa-norte-reservas
 npm install
 ```
 
+## Variables de entorno
+
+Opcional. La app detecta sola la dirección de la API (la IP que entrega Expo en el teléfono, o
+`localhost` en el navegador).
+
+| Variable | Valor por defecto | Descripción |
+|---|---|---|
+| `EXPO_PUBLIC_API_URL` | IP del computador `:3001` | URL de la API REST, por ejemplo `http://192.168.1.10:3001`. |
+
 ## Ejecución
 
-La aplicación necesita **dos terminales**: una para la API simulada y otra para Expo.
+La aplicación necesita **dos terminales**: una para la API y otra para Expo.
 
 ```bash
-# Terminal 1: API REST simulada con JSON Server (puerto 3001)
+# Terminal 1: API REST simulada (puerto 3001)
 npm run api
 ```
 
@@ -61,153 +90,82 @@ npm run api
 npm start
 ```
 
-- **Teléfono:** escanear el código QR con Expo Go. El teléfono y el computador deben estar en la **misma red Wi-Fi**.
-  La app usa la misma IP del computador que entrega Expo, así que no hay que configurar nada. Si aparece
-  "No se pudo conectar con el servidor", hay que permitir Node.js en el firewall para redes privadas.
-- **Navegador:** presionar `w` en la terminal de Expo o ejecutar `npm run web`.
+- **Teléfono:** escanear el código QR con Expo Go.
+- **Navegador:** presionar `w` en la terminal de Expo, o ejecutar `npm run web`.
 - **Emulador Android:** presionar `a` en la terminal de Expo.
 
-Si la API está en otra dirección, se puede indicar con una variable de entorno antes de `npm start`:
-`EXPO_PUBLIC_API_URL=http://192.168.1.10:3001`.
+## Comandos
 
-**Persistencia JSON:** JSON Server se ejecuta con `--watch` y escribe cada reserva nueva o cancelada directamente en
-`db.json`, así que los cambios se mantienen al cerrar la aplicación. Para volver a los datos iniciales:
-`git checkout -- db.json`.
+| Comando | Descripción |
+|---|---|
+| `npm run api` | Levanta JSON Server sobre `db.json` en el puerto 3001 (accesible desde la red local). |
+| `npm start` | Servidor de desarrollo de Expo. |
+| `npm run web` | Abre la app en el navegador. |
+| `npm run android` / `npm run ios` | Abre la app en un emulador o dispositivo. |
+| `npx tsc --noEmit` | Comprobación de tipos de TypeScript. |
 
-## Datos
+## Estructura del proyecto
 
-JSON Server expone cada colección de `db.json` como un endpoint REST. Los `id` son números.
+Separación entre **screens** y **components**, agrupando la lógica por funcionalidad:
 
-| Colección | Registros | Atributos |
+```text
+App.tsx                  # SafeAreaProvider + navegación
+src/
+├── navigation/          # AppNavigator (tabs + stack) y tipos de las rutas
+├── screens/             # Home, Especialidades, Reserva, ReservaConfirmada, MisHoras
+├── components/          # AppButton, Chip, Campo, Tarjeta, Avatar, EstadoVista
+├── features/
+│   ├── especialidades/  # services.ts
+│   ├── profesionales/   # services.ts · components/ProfesionalCard
+│   └── reservas/        # services.ts · agenda.ts (fechas y horarios) · validaciones.ts (RUT y formulario)
+├── lib/                 # api.ts (cliente HTTP) · format.ts (precios y fechas) · confirmar.ts (diálogo)
+├── theme/               # theme.ts (tokens visuales)
+└── types/               # Especialidad, Profesional, Reserva
+db.json                  # Datos de la API simulada
+docs/capturas/           # Capturas de pantalla de este README
+```
+
+Las pantallas no llaman a `fetch` directamente: usan los servicios de cada funcionalidad. La lógica de
+negocio (horarios disponibles, validación del RUT, reservas futuras) está en funciones puras fuera de los
+componentes. El estado vive en cada pantalla con `useState`, `useMemo` para filtrar y `useFocusEffect`
+para recargar al volver.
+
+## Datos y API
+
+JSON Server expone cada colección de `db.json` como un endpoint REST.
+
+| Colección | Registros | Atributos principales |
 |---|---|---|
 | `especialidades` | 6 | `id`, `nombre`, `descripcion`, `icono` |
 | `profesionales` | 13 | `id`, `nombre`, `especialidadId`, `descripcion`, `valorConsulta`, `imagen`, `dias[]`, `horarios[]` |
 | `reservas` | 2 | `id`, `profesionalId`, `fecha`, `hora`, `paciente`, `rut`, `motivo` |
 
-- Hay 6 especialidades (Medicina General, Pediatría, Dermatología, Traumatología, Cardiología y Oftalmología) con
-  2 o 3 profesionales cada una.
-- **`profesional.especialidadId`** apunta al `id` de su especialidad.
-- **`profesional.dias`** son los días de la semana en que atiende (`1` = lunes … `6` = sábado) y
-  **`profesional.horarios`** las horas de inicio de cada bloque (`"09:00"`).
-- **`reserva.fecha`** tiene formato `AAAA-MM-DD` y **`reserva.hora`** `HH:MM`. El RUT se guarda con puntos y guion.
-- Un horario está disponible si no existe una reserva con el mismo `profesionalId`, `fecha` y `hora`, y si no ha pasado.
-
-Solicitudes que realiza la aplicación:
+- `profesional.dias` son los días que atiende (`1` = lunes … `6` = sábado) y `profesional.horarios` las horas
+  de inicio de cada bloque (`"09:00"`).
+- Un horario está disponible si no existe una reserva con el mismo profesional, fecha y hora, y si no ha pasado.
 
 | Operación | Solicitud |
 |---|---|
-| Listar especialidades y profesionales | `GET /especialidades`, `GET /profesionales` |
-| Obtener un profesional y su especialidad | `GET /profesionales/:id`, `GET /especialidades/:id` |
+| Especialidades y profesionales | `GET /especialidades`, `GET /profesionales`, `GET /profesionales/:id` |
 | Horarios ocupados de un profesional | `GET /reservas?profesionalId=:id` |
-| Listar las horas agendadas | `GET /reservas?_sort=fecha,hora&_order=asc,asc` |
+| Horas agendadas | `GET /reservas?_sort=fecha,hora&_order=asc,asc` |
 | Revisar que el horario siga libre y reservar | `GET /reservas?profesionalId=&fecha=&hora=` y `POST /reservas` |
 | Cancelar una hora | `DELETE /reservas/:id` |
 
-## Funcionalidades
+## Decisiones técnicas
 
-- **Inicio:**
-  - Nombre y logotipo del centro médico, lema y mensaje de bienvenida.
-  - Tarjeta con la próxima hora médica (fecha, hora, profesional y especialidad) o, si no hay, un botón para reservar.
-  - Accesos directos a especialidades y a mis horas, y una grilla con las especialidades que abre el listado ya filtrado.
-- **Especialidades y profesionales:**
-  - Tarjeta reutilizable por profesional con nombre completo, fotografía, especialidad, descripción, valor de la
-    consulta y botón "Reservar hora". Si la foto no carga, se muestran sus iniciales.
-  - Buscador por nombre que ignora tildes y mayúsculas, y filtro por especialidad con chips. Se pueden combinar.
-  - Contador de resultados y mensaje con opción de limpiar filtros cuando no hay coincidencias.
-- **Reserva de horas:**
-  - Selección de fecha entre los días que atiende el profesional en las próximas dos semanas.
-  - Selección de horario: los ocupados o ya pasados aparecen tachados y deshabilitados.
-  - Nombre completo, RUT (con validación del dígito verificador y formato automático) y motivo de consulta.
-  - Mensajes de error por campo y un aviso general si falta algo. Antes de guardar se revisa otra vez que el
-    horario siga libre.
-  - Pantalla de confirmación con el resumen de la reserva y accesos a "Mis horas" o al inicio.
-- **Mis horas:**
-  - Horas próximas y anteriores separadas, con profesional, especialidad, fecha, hora, paciente y motivo.
-  - Cancelar pide confirmación. Al cancelar, la reserva se elimina, se muestra un mensaje de éxito y el horario
-    vuelve a estar disponible.
-  - Se actualiza cada vez que se entra a la pantalla.
-- **Estados de interfaz:** carga, error de conexión con botón "Reintentar" y listas vacías, con el mismo componente
-  en todas las pantallas.
+- **Navegación:** tabs para las tres secciones principales y un stack para el flujo reservar → confirmar.
+- **Tokens visuales** en `src/theme/theme.ts` (colores, espaciados, radios, tipografía y área táctil),
+  usados por todas las pantallas.
+- **Adaptación a pantallas:** `SafeAreaProvider`, `KeyboardAvoidingView` en el formulario, ancho máximo en
+  pantallas grandes y listado en 2 columnas desde 760 px (`useWindowDimensions`).
+- **Prevención de errores:** horarios ocupados deshabilitados, validación antes de enviar, revalidación del
+  horario al confirmar y confirmación antes de cancelar.
 
-## Diseño, UX y accesibilidad
+## Resolución de problemas frecuentes
 
-- **Tokens visuales** en `src/theme/theme.ts` (colores, espaciados, radios, tamaños de letra y área táctil), como en
-  la clase 14. Todas las pantallas los usan, lo que mantiene la consistencia visual.
-- **Navegación:** tabs para las tres secciones principales y stack para el flujo reservar → confirmar (clase 13).
-  Los íconos de las tabs cambian de contorno a relleno en la sección activa.
-- **Accesibilidad:**
-  - `accessibilityRole`, `accessibilityLabel` y `accessibilityState` (seleccionado, deshabilitado, ocupado) en
-    botones, chips y campos. Por ejemplo, "Reservar hora con Dra. Camila Rojas Fuentes".
-  - Botones y chips de 44 a 48 px de alto como mínimo.
-  - Colores con contraste AA sobre fondo blanco (verde azulado `#0F766E`, texto `#0F172A`, secundario `#475569`).
-  - Errores anunciados con `accessibilityRole="alert"`.
-- **Adaptación a pantallas:** `SafeAreaProvider`, `KeyboardAvoidingView` en el formulario, contenido con ancho máximo
-  en pantallas grandes y listado de profesionales en 2 columnas desde 760 px (`useWindowDimensions`).
-- **Heurísticas de Nielsen aplicadas:**
-  - *Visibilidad del estado del sistema:* indicadores de carga, botones con "Procesando...", contador de resultados y próxima hora en el inicio.
-  - *Prevención de errores:* horarios ocupados deshabilitados, validación antes de enviar y confirmación antes de cancelar.
-  - *Ayuda a reconocer y recuperarse de errores:* mensajes por campo en lenguaje simple y "Reintentar" si falla la API.
-  - *Consistencia y estándares:* mismos componentes y tokens en todas las pantallas.
-  - *Control y libertad del usuario:* volver atrás en el stack y opción de no cancelar en el diálogo.
-  - *Reconocer antes que recordar:* el resumen del profesional se mantiene visible al reservar.
-  - *Diseño minimalista:* cancelar es un botón de contorno rojo, menos llamativo que la acción principal.
-
-## Arquitectura
-
-Se separan **screens** y **components** (clase 13) y se agrupa por funcionalidad con capas ligeras (clase 12):
-
-```
-App.tsx                        SafeAreaProvider + navegación
-src/
-├── navigation/                AppNavigator (tabs + stack) y tipos de las rutas
-├── screens/                   HomeScreen, EspecialidadesScreen, ReservaScreen, ReservaConfirmadaScreen, MisHorasScreen
-├── components/                AppButton, Chip, Campo, Tarjeta, Avatar, EstadoVista (genéricos)
-├── features/
-│   ├── especialidades/        services.ts
-│   ├── profesionales/         services.ts · components/ProfesionalCard
-│   └── reservas/              services.ts · agenda.ts (fechas y horarios) · validaciones.ts (RUT y formulario)
-│                              components/ReservaCard
-├── lib/                       api.ts (cliente HTTP) · format.ts (precios y fechas) · confirmar.ts (diálogo)
-├── theme/                     theme.ts (tokens visuales)
-└── types/                     Especialidad, Profesional, Reserva
-```
-
-Las pantallas no llaman a `fetch` directamente: usan los servicios de cada funcionalidad. La lógica de negocio
-(horarios disponibles, validación del RUT, reservas futuras) está en funciones puras fuera de los componentes.
-El estado vive en cada pantalla con `useState`, `useMemo` para filtrar y `useFocusEffect` para recargar al volver.
-
-## AI Disclosure
-
-**Herramienta:** Claude Code (Anthropic), un asistente de programación usado desde la terminal. No se usaron otras
-herramientas de IA.
-
-**Propósito:**
-
-- Generar código inicial de componentes, pantallas y servicios a partir de lo que yo pedía para cada funcionalidad.
-- Crear los datos de ejemplo de `db.json` (especialidades, profesionales y horarios).
-- Resolver dudas de React Navigation 7 y de Expo, como tipar pantallas de tabs que abren pantallas del stack o
-  conectar el teléfono con JSON Server usando la IP que entrega Expo.
-- Revisar accesibilidad, contraste y el cumplimiento de la rúbrica.
-- Redactar una primera versión de este README, que después ajusté.
-
-**Componentes y funcionalidades donde se usó:**
-
-- Configuración inicial, tipos y cliente de la API (`lib/api.ts`).
-- Componentes de UI (`AppButton`, `Chip`, `Campo`, `EstadoVista`, `Avatar`) y navegación.
-- Inicio, listado y filtros de profesionales, formulario de reserva con validación de RUT y sección "Mis horas".
-
-**Cómo se revisaron, adaptaron y verificaron los resultados:**
-
-Seguí el flujo de trabajo con IA visto en la clase 12, en vez de pedir la aplicación completa de una vez:
-
-1. **Definir:** para cada funcionalidad expliqué qué se quería construir a partir del enunciado.
-2. **Contextualizar:** indiqué el stack (React Native con Expo, TypeScript, React Navigation y JSON Server), la
-   separación entre screens y components y que se usara lo visto en las clases 13 y 14.
-3. **Dividir:** avancé una rama `feature/*` a la vez, con un commit por cada parte de la funcionalidad.
-4. **Revisar:** leí el código propuesto buscando errores típicos de la IA: propiedades o íconos que no existen,
-   falta de estados de carga, error o vacío, botones pequeños, falta de etiquetas de accesibilidad y código repetido.
-5. **Probar:** comprobación de tipos con `npx tsc --noEmit` en cada commit y pruebas manuales con JSON Server
-   corriendo: búsqueda sin tildes, filtro desde el inicio, formulario vacío, RUT inválido, reserva completa,
-   horario ocupado que queda deshabilitado, cancelación y vistas de teléfono (375 px) y tablet (768 px).
-6. **Refinar:** pedí cambios concretos según lo que encontré, por ejemplo que el botón de cancelar no fuera más
-   llamativo que la acción principal o que el contador indique la especialidad filtrada.
+| Problema | Solución |
+|---|---|
+| "No se pudo conectar con el servidor" en el teléfono | Verifica que `npm run api` esté corriendo, que ambos equipos estén en la misma red y que el firewall permita Node.js en redes privadas. |
+| La API está en otra dirección | Define `EXPO_PUBLIC_API_URL` antes de `npm start`. |
+| Los datos quedaron modificados tras probar reservas | JSON Server escribe en `db.json`. Restaura el original con `git checkout -- db.json`. |
